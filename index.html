@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Show Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <h1>📺 TV Show Finder</h1>
+    <p class="subtitle">Type a show name (like <b>friends</b>) or try a random one.</p>
+
+    <!-- Search form -->
+    <form id="searchForm">
+      <input id="showInput" type="text" placeholder="e.g. breaking bad" />
+      <button type="submit">Search</button>
+      <button type="button" id="randomBtn" class="secondary">Random</button>
+    </form>
+
+    <!-- Loading / error message yahan aayega -->
+    <p id="message"></p>
+
+    <!-- Show ka card JavaScript yahan banayega -->
+    <div id="card"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
