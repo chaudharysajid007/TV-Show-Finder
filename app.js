@@ -35,7 +35,7 @@ async function getShow(showName) {
 // STEP 3: Data se card banao
 function showCard(data) {
   // Kuch shows ki image ya rating null hoti hai, us ke liye backup
-  let image = "https://via.placeholder.com/210x295?text=No+Image";
+  let image = "https://placehold.co/210x295?text=No+Image";
   if (data.image) {
     image = data.image.medium;
   }
