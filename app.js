@@ -87,14 +87,42 @@ form.addEventListener("submit", function (event) {
 });
 
 
-// STEP 5: Random button, meri pasand ke shows ki list se
-const shows = ["friends", "breaking bad", "sherlock", "the office", "dark",
-               "stranger things", "game of thrones", "money heist", "the boys", "squid game"];
+// STEP 5: Random button, 60 shows ki list se
+const shows = [
+  // Drama / Crime
+  "breaking bad", "better call saul", "peaky blinders", "narcos", "ozark",
+  "money heist", "prison break", "suits", "mr. robot", "true detective",
+  "the sopranos", "the wire", "dexter", "mindhunter", "sherlock",
+  "succession", "the crown", "squid game", "dark", "you",
+  // Fantasy / Sci-fi / Action
+  "game of thrones", "house of the dragon", "stranger things", "the witcher", "wednesday",
+  "the last of us", "the boys", "loki", "the mandalorian", "westworld",
+  "black mirror", "vikings", "lucifer", "the walking dead", "arcane",
+  "the umbrella academy", "severance", "invincible", "fallout", "shogun",
+  // Comedy
+  "friends", "the office", "brooklyn nine-nine", "the big bang theory", "how i met your mother",
+  "modern family", "parks and recreation", "rick and morty", "the simpsons", "ted lasso",
+  // Anime
+  "attack on titan", "death note", "naruto", "one piece", "demon slayer",
+  "jujutsu kaisen", "fullmetal alchemist: brotherhood", "one punch man", "dragon ball z", "my hero academia"
+];
+
+// Gaddi (deck): shows ki copy. Jo show nikalta hai wo is se hat jata hai.
+let deck = [...shows];
 
 randomBtn.addEventListener("click", function () {
-  const randomIndex = Math.floor(Math.random() * shows.length);
+  // Gaddi khaali ho gayi to dobara bhar do
+  if (deck.length === 0) {
+    deck = [...shows];
+  }
+
+  const randomIndex = Math.floor(Math.random() * deck.length);
+  const show = deck[randomIndex];
+
+  deck.splice(randomIndex, 1); // yeh show gaddi se nikaal do
+
   showInput.value = "";
-  getShow(shows[randomIndex]);
+  getShow(show);
 });
 
 
